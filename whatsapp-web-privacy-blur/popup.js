@@ -28,13 +28,15 @@ async function load() {
     for (const key of SETTINGS) {
       const input = document.getElementById(key);
       if (!input) continue;
-      if (key === "hiddenChats") input.value = (settings[key] || []).join("\\n");
+      if (key === "hiddenChats") input.value = (settings[key] || []).join("\n");
       else input.checked = settings[key] !== false;
     }
   } catch {
     for (const key of SETTINGS) {
       const input = document.getElementById(key);
-      if (input) input.checked = true;
+      if (!input) continue;
+      if (key === "hiddenChats") input.value = "";
+      else input.checked = true;
     }
   }
 }
@@ -46,7 +48,7 @@ async function sendSettings() {
   for (const key of SETTINGS) {
     const input = document.getElementById(key);
     settings[key] = key === "hiddenChats"
-      ? input.value.split(/\\r?\\n/).map((value) => value.trim()).filter(Boolean)
+      ? input.value.split(/\r?\n/).map((value) => value.trim()).filter(Boolean)
       : input.checked;
   }
   await chrome.tabs.sendMessage(tab.id, { type: "setSettings", settings }).catch(() => {});

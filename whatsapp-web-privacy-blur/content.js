@@ -70,7 +70,7 @@
   }
 
   function normalize(value) {
-    return String(value || "").trim().replace(/\\s+/g, " ").toLocaleLowerCase();
+    return String(value || "").trim().replace(/\s+/g, " ").toLocaleLowerCase();
   }
 
   function chatMatchesHiddenName(item) {
@@ -81,7 +81,7 @@
       item.querySelector("[data-testid='cell-frame-title']")?.textContent,
       item.querySelector("span[dir='auto']")?.textContent,
     ].map(normalize).filter(Boolean);
-    return hidden.some((name) => candidates.includes(name));
+    return hidden.some((name) => candidates.some((candidate) => candidate === name || candidate.includes(name)));
   }
 
   function clearTargets() {
@@ -93,7 +93,10 @@
   }
 
   function applyHiddenChats() {
-    document.querySelectorAll("#pane-side [role='listitem']").forEach((item) => {
+    const items = document.querySelectorAll(
+      "#pane-side [role='listitem'], #pane-side [data-testid='cell-frame-container'], #pane-side > div > div"
+    );
+    items.forEach((item) => {
       if (chatMatchesHiddenName(item)) item.classList.add("privacy-hidden-chat");
     });
   }

@@ -17,7 +17,9 @@ Chrome/Edge Manifest V3 extension untuk memburamkan WhatsApp Web.
 - Blur dapat diaktifkan/nonaktifkan dari popup.
 - Shortcut `Alt+B` untuk toggle blur.
 - Tidak ada floating button di halaman WhatsApp.
-- Status tersimpan di extension storage.
+- Sembunyikan chat tertentu berdasarkan nama kontak/grup melalui popup.
+- Daftar chat tersembunyi tersimpan lokal di extension storage.
+- Status dan daftar chat tersembunyi tersimpan di extension storage.
 - `MutationObserver` menangani chat/pesan yang dimuat dinamis.
 
 ## Instalasi lokal

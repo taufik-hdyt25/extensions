@@ -12,6 +12,7 @@
     .section-title { margin: 0 0 7px; color: #475569; font-weight: 700; font-size: 11px; text-transform: uppercase; }
     label { display: flex; gap: 8px; align-items: center; padding: 5px 0; cursor: pointer; }
     input { accent-color: #075e54; }
+    textarea { width: 100%; resize: vertical; border: 1px solid #cbd5e1; border-radius: 5px; padding: 7px; font: inherit; }
     .actions { display: flex; gap: 8px; margin-top: 15px; }
     button { flex: 1; padding: 9px; border: 0; border-radius: 6px; background: #075e54; color: white; cursor: pointer; }
     button.secondary { background: #64748b; }
@@ -41,6 +42,12 @@
     <label><input id="messageText" type="checkbox"> Isi pesan</label>
     <label><input id="media" type="checkbox"> Gambar / video / media</label>
     <label><input id="status" type="checkbox"> Status / story</label>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Chat tersembunyi</p>
+    <p class="hint">Masukkan nama kontak/grup persis seperti yang tampil di daftar chat. Satu nama per baris.</p>
+    <textarea id="hiddenChats" rows="4" placeholder="Contoh:&#10;Nama Kontak&#10;Nama Grup"></textarea>
   </div>
 
   <div class="actions">

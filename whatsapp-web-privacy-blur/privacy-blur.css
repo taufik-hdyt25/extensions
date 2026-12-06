@@ -1,3 +1,5 @@
+.privacy-hidden-chat { display: none !important; }
+
 html.privacy-blur-enabled .privacy-blur-target {
   filter: blur(7px) !important;
   transition: filter 120ms ease !important;

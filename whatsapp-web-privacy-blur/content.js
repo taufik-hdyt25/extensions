@@ -10,6 +10,7 @@
     media: true,
     status: true,
     revealOnHover: true,
+    hiddenChats: [],
   };
 
   const SELECTORS = {
@@ -68,16 +69,39 @@
     }
   }
 
+  function normalize(value) {
+    return String(value || "").trim().replace(/\\s+/g, " ").toLocaleLowerCase();
+  }
+
+  function chatMatchesHiddenName(item) {
+    const hidden = (settings.hiddenChats || []).map(normalize).filter(Boolean);
+    if (!hidden.length) return false;
+    const candidates = [
+      item.querySelector("span[title]")?.getAttribute("title"),
+      item.querySelector("[data-testid='cell-frame-title']")?.textContent,
+      item.querySelector("span[dir='auto']")?.textContent,
+    ].map(normalize).filter(Boolean);
+    return hidden.some((name) => candidates.includes(name));
+  }
+
   function clearTargets() {
     document.querySelectorAll(".privacy-blur-target").forEach((node) => {
       node.classList.remove("privacy-blur-target");
       node.removeAttribute("data-privacy-blur-type");
+    });
+    document.querySelectorAll(".privacy-hidden-chat").forEach((node) => node.classList.remove("privacy-hidden-chat"));
+  }
+
+  function applyHiddenChats() {
+    document.querySelectorAll("#pane-side [role='listitem']").forEach((item) => {
+      if (chatMatchesHiddenName(item)) item.classList.add("privacy-hidden-chat");
     });
   }
 
   function scan() {
     scanQueued = false;
     clearTargets();
+    applyHiddenChats();
     if (!settings.enabled) return;
 
     for (const [type, selectors] of Object.entries(SELECTORS)) {

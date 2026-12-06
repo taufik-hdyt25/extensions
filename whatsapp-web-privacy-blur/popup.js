@@ -8,6 +8,7 @@ const SETTINGS = [
   "avatars",
   "media",
   "status",
+  "hiddenChats",
 ];
 
 async function getActiveTab() {
@@ -26,7 +27,9 @@ async function load() {
     const settings = state?.settings || {};
     for (const key of SETTINGS) {
       const input = document.getElementById(key);
-      if (input) input.checked = settings[key] !== false;
+      if (!input) continue;
+      if (key === "hiddenChats") input.value = (settings[key] || []).join("\\n");
+      else input.checked = settings[key] !== false;
     }
   } catch {
     for (const key of SETTINGS) {
@@ -40,7 +43,12 @@ async function sendSettings() {
   const tab = await getActiveTab();
   if (!tab?.id) return;
   const settings = {};
-  for (const key of SETTINGS) settings[key] = document.getElementById(key).checked;
+  for (const key of SETTINGS) {
+    const input = document.getElementById(key);
+    settings[key] = key === "hiddenChats"
+      ? input.value.split(/\\r?\\n/).map((value) => value.trim()).filter(Boolean)
+      : input.checked;
+  }
   await chrome.tabs.sendMessage(tab.id, { type: "setSettings", settings }).catch(() => {});
 }
 
@@ -50,7 +58,11 @@ document.getElementById("save").addEventListener("click", async () => {
 });
 
 document.getElementById("reset").addEventListener("click", async () => {
-  for (const key of SETTINGS) document.getElementById(key).checked = true;
+  for (const key of SETTINGS) {
+    const input = document.getElementById(key);
+    if (key === "hiddenChats") input.value = "";
+    else input.checked = true;
+  }
   await sendSettings();
 });
 
